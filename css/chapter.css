@@ -1,0 +1,494 @@
+/* ============================================================
+   CHAPTER.CSS — Chapter progress bar, prev/next nav,
+   quote box, accordion, reflection cards, timeline strip
+   ============================================================ */
+
+/* ================================================================
+   CHAPTER PROGRESS BAR
+   ================================================================ */
+.chapter-progress-wrap {
+  background: #fff;
+  border-bottom: 1px solid var(--border-line);
+  padding: 0.85rem 1.5rem;
+}
+.chapter-progress {
+  max-width: var(--max-chapter);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Connecting line */
+.progress-step::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: calc(-50%);
+  right: calc(50%);
+  height: 2px;
+  background: var(--border-line);
+  z-index: 0;
+  transition: background 0.3s;
+}
+.progress-step:first-child::before { display: none; }
+.progress-step.completed::before { background: var(--cyan); }
+.progress-step.active::before { background: var(--cyan); }
+
+.progress-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-line);
+  background: #fff;
+  z-index: 1;
+  position: relative;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-step.completed .progress-dot {
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+.progress-step.active .progress-dot {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(4,104,177,0.18);
+  animation: dot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(4,104,177,0.18); }
+  50%       { box-shadow: 0 0 0 8px rgba(4,104,177,0.08); }
+}
+
+.progress-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-sec);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0.7;
+  letter-spacing: 0.02em;
+}
+.progress-step.active .progress-label { color: var(--blue); opacity: 1; font-weight: 700; }
+.progress-step.completed .progress-label { color: var(--teal); opacity: 1; }
+
+@media (max-width: 540px) {
+  .progress-label { display: none; }
+}
+
+/* ================================================================
+   CHAPTER HERO (extends .page-hero)
+   ================================================================ */
+.chapter-hero-inner {
+  max-width: var(--max-chapter);
+  margin: 0 auto;
+  padding-bottom: 1.25rem;
+}
+
+.chapter-num-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1.5px solid var(--cyan);
+  color: var(--cyan);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.28rem 0.85rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
+}
+
+/* ================================================================
+   QUOTE BOX (pull quote / key insight)
+   ================================================================ */
+.quote-box {
+  position: relative;
+  padding: 1.5rem 1.75rem 1.5rem 2.25rem;
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+.quote-box::before {
+  content: '"';
+  position: absolute;
+  top: -0.5rem;
+  left: 1.2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--blue);
+  opacity: 0.15;
+}
+.quote-box blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--navy);
+  line-height: 1.75;
+  position: relative;
+  z-index: 1;
+}
+
+/* ================================================================
+   ACCORDION CARDS
+   ================================================================ */
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.accordion-card {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+.accordion-card:hover { box-shadow: var(--shadow-hov); }
+
+.accordion-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  width: 100%;
+  padding: 1.35rem 1.4rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s;
+}
+.accordion-header:hover { filter: brightness(0.97); }
+
+.accordion-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.accordion-title-wrap { flex: 1; min-width: 0; }
+.accordion-title-wrap h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+  line-height: 1.35;
+}
+.accordion-subtitle {
+  font-size: 0.83rem;
+  color: var(--text-sec);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.accordion-chevron {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  opacity: 0.6;
+  margin-top: 4px;
+}
+.accordion-card.open .accordion-chevron { transform: rotate(180deg); }
+
+.accordion-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1);
+  display: block !important;
+}
+.accordion-card.open .accordion-panel { /* max-height set via JS */ }
+
+.accordion-panel-inner {
+  padding: 1rem 1.4rem 1.75rem;
+}
+.accordion-panel-inner > .content-label:first-child {
+  margin-top: 0.25rem;
+}
+
+
+.content-label {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.65rem;
+  margin-top: 1.5rem;
+  opacity: 0.8;
+}
+
+.accordion-panel p {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-sec);
+  margin-bottom: 1.1rem;
+  font-size: 0.97rem;
+  line-height: 1.75;
+}
+
+.accordion-panel ol {
+  padding-left: 1.4rem;
+  margin-bottom: 1.1rem;
+  color: var(--text-sec);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.accordion-panel ol li { margin-bottom: 0.55rem; }
+
+.tip-box {
+  background: rgba(4,104,177,0.05);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-sec);
+  line-height: 1.7;
+  margin-top: 1.25rem;
+}
+.tip-box strong { color: var(--blue); }
+
+/* ================================================================
+   REFLECTION SECTION
+   ================================================================ */
+.reflection-section {
+  border-radius: var(--radius-card);
+  padding: 1.75rem 1.75rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+.reflection-heading {
+  font-size: 1.3rem;
+  color: var(--navy);
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+.reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 620px) {
+  .reflection-grid { grid-template-columns: 1fr; }
+}
+
+.reflection-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.reflection-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hov); }
+
+.reflection-icon {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+.reflection-card h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+}
+.reflection-card p {
+  font-size: 0.88rem;
+  color: var(--text-sec);
+  line-height: 1.65;
+}
+
+/* ================================================================
+   TIMELINE MOMENT (key milestone strip)
+   ================================================================ */
+.timeline-moment {
+  border-radius: var(--radius-card);
+  border-left: 6px solid;
+  padding: 1.5rem 1.75rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+.timeline-moment-emoji {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.timeline-moment-content h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+.timeline-moment-content p {
+  color: var(--text-sec);
+  font-size: 0.97rem;
+  line-height: 1.75;
+}
+
+/* ================================================================
+   PREV / NEXT CHAPTER NAVIGATION
+   ================================================================ */
+.chapter-nav-bar {
+  background: var(--navy);
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.chapter-nav-center {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+  flex: 1;
+  white-space: nowrap;
+}
+
+.btn-chapter-prev,
+.btn-chapter-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-btn);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-chapter-prev {
+  background: transparent;
+  color: rgba(255,255,255,0.75);
+  border: 1.5px solid rgba(255,255,255,0.35);
+}
+.btn-chapter-prev:hover { background: rgba(255,255,255,0.1); color: #fff; text-decoration: none; }
+
+.btn-chapter-next {
+  background: var(--blue);
+  color: #fff;
+  border: 1.5px solid var(--blue);
+}
+.btn-chapter-next:hover { background: var(--cyan); border-color: var(--cyan); text-decoration: none; }
+
+.btn-chapter-placeholder { width: 140px; }
+
+@media (max-width: 540px) {
+  .chapter-nav-bar { justify-content: center; }
+  .chapter-nav-center { order: -1; flex-basis: 100%; }
+}
+
+/* ================================================================
+   INTRO SECTION
+   ================================================================ */
+.chapter-intro {
+  padding: 1.25rem 0 1.75rem;
+}
+.chapter-intro-lead {
+  color: var(--text-sec);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* ================================================================
+   ACCORDION CHAPTER COLORS
+   ================================================================ */
+/* Applied inline via data-chapter attribute on parent */
+
+/* ================================================================
+   CHAPTER PHOTO BLOCKS
+   ================================================================ */
+.chapter-photo-block {
+  margin: 2rem 0 2rem;
+}
+.chapter-photo-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.chapter-photo-item {
+  flex: 1;
+  min-width: 200px;
+}
+.chapter-photo-item img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.13);
+  border: 2px solid rgba(0,0,0,0.07);
+  display: block;
+}
+.chapter-photo-item figcaption {
+  font-size: 0.78rem;
+  color: var(--text-sec);
+  font-style: italic;
+  margin-top: 0.45rem;
+  text-align: center;
+  line-height: 1.4;
+}
+.photo-single img {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.13);
+  border: 2px solid rgba(0,0,0,0.07);
+  display: block;
+  margin: 0 auto;
+}
+.photo-single figcaption {
+  font-size: 0.78rem;
+  color: var(--text-sec);
+  font-style: italic;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+@media (max-width: 540px) {
+  .chapter-photo-row { flex-direction: column; }
+  .chapter-photo-item { min-width: 100%; }
+}
