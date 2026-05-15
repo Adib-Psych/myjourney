@@ -7,7 +7,10 @@
 
   /* ── Language Toggle ─────────────────────────────────────── */
   var LANG_KEY = 'app-lang';
-  var currentLang = localStorage.getItem(LANG_KEY) || 'en';
+  // Priority: URL param (?lang=en|id) > localStorage > default 'en'
+  // Allows external links (e.g. from wakaf-produktif site) to deep-link in target language
+  var urlLang = new URLSearchParams(window.location.search).get('lang');
+  var currentLang = (urlLang === 'id' || urlLang === 'en') ? urlLang : (localStorage.getItem(LANG_KEY) || 'en');
 
   function applyLang(lang) {
     currentLang = lang;
